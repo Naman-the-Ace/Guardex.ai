@@ -32,3 +32,5 @@ Thumbs.db
 # hackathon harness (not part of the project)
 hwa-start.cmd
 .hwa/
+.slice_vf.*
+docs/images/clock_*.png

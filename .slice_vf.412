@@ -1,5 +1,0 @@
-[0:v]drawtext=fontfile='__FONT__':text='__NAME__':fontcolor=white:fontsize=28:box=1:boxcolor=black@0.55:boxborderw=6:x=16:y=14,
-drawtext=fontfile='__FONT__':text='%{localtime\:%Y-%m-%d %H\:%M\:%S}':fontcolor=white:fontsize=26:box=1:boxcolor=black@0.55:boxborderw=6:x=w-tw-16:y=14,
-drawtext=fontfile='__FONT__':text='REC':fontcolor=white:fontsize=22:box=1:boxcolor=red@0.75:boxborderw=6:x=16:y=h-th-14,
-drawtext=fontfile='__FONT__':text='●':fontcolor=red:fontsize=26:x=16+tw+8:y=h-th-16:enable='lt(mod(t\,1)\,0.6)',
-drawtext=fontfile='__FONT__':text='__CAM__':fontcolor=white:fontsize=20:box=1:boxcolor=black@0.55:boxborderw=5:x=w-tw-14:y=h-th-12[v]
