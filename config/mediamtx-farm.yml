@@ -1,0 +1,56 @@
+# camera-farm: MediaMTX instance #1, the "camera firmware" role.
+# Pure authenticated RTSP server. ffmpeg (camera-sim) publishes here;
+# only the NVR user may read. Everything else disabled.
+logLevel: info
+
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+rtmp: no
+hls: no
+webrtc: no
+srt: no
+
+api: yes
+apiAddress: :9997
+metrics: no
+playback: no
+
+authMethod: internal
+authInternalUsers:
+  - user: ${CAM_USER}
+    pass: ${CAM_PASS}
+    permissions:
+      - action: publish
+  - user: ${NVR_USER}
+    pass: ${NVR_PASS}
+    permissions:
+      - action: read
+  - user: ${VIEW_USER}
+    pass: ${VIEW_PASS}
+    permissions:
+      - action: read
+  # localhost admin for the control API / healthchecks (never exposed off-host)
+  - user: any
+    ips: ["127.0.0.1", "::1"]
+    permissions:
+      - action: api
+      - action: metrics
+
+paths:
+  cam01: {source: publisher}
+  cam02: {source: publisher}
+  cam03: {source: publisher}
+  cam04: {source: publisher}
+  cam05: {source: publisher}
+  cam06: {source: publisher}
+  cam07: {source: publisher}
+  cam08: {source: publisher}
+  cam09: {source: publisher}
+  cam10: {source: publisher}
+  cam11: {source: publisher}
+  cam12: {source: publisher}
+  cam13: {source: publisher}
+  cam14: {source: publisher}
+  cam15: {source: publisher}
+  cam16: {source: publisher}

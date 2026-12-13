@@ -1,0 +1,55 @@
+name: mini-nvr
+
+networks:
+  nvr_net:
+    driver: bridge
+
+volumes:
+  recordings:
+
+services:
+  camera-farm:
+    build: ./images/mediamtx
+    image: mini-nvr/mediamtx:1.22.1
+    container_name: mini-nvr-farm
+    restart: unless-stopped
+    env_file: [.env]
+    networks: [nvr_net]
+    ports:
+      - "${FARM_RTSP_PORT:-8554}:8554"
+      - "127.0.0.1:${FARM_API_PORT:-19997}:9997"
+    volumes:
+      - ./config/mediamtx-farm.yml:/mediamtx.yml.in:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:9997/v3/config/global/get"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  nvr:
+    build: ./images/mediamtx
+    image: mini-nvr/mediamtx:1.22.1
+    container_name: mini-nvr-nvr
+    restart: unless-stopped
+    env_file: [.env]
+    networks: [nvr_net]
+    depends_on:
+      camera-farm:
+        condition: service_healthy
+    ports:
+      - "${NVR_RTSP_PORT:-8555}:8554"
+      - "${NVR_WEBRTC_PORT:-8889}:8889"
+      - "${NVR_WEBRTC_ICE_PORT:-8189}:8189/udp"
+      - "${NVR_WEBRTC_ICE_PORT:-8189}:8189/tcp"
+      - "${NVR_HLS_PORT:-8888}:8888"
+      - "127.0.0.1:${NVR_API_PORT:-9997}:9997"
+      - "${NVR_PLAYBACK_PORT:-9996}:9996"
+      - "127.0.0.1:${NVR_METRICS_PORT:-9998}:9998"
+    volumes:
+      - ./config/mediamtx-nvr.yml:/mediamtx.yml.in:ro
+      - recordings:/recordings
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:9997/v3/config/global/get"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

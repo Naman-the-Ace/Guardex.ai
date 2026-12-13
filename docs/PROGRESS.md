@@ -19,13 +19,13 @@ Last updated: 2026-12-13 (Phase 0 in progress)
 - [x] commit
 
 ## Phase 2: Single camera vertical slice
-- [ ] camera-farm (mediamtx #1) up with auth
-- [ ] one ffmpeg H.264 camera publishing RTSP, burned-in name+clock
-- [ ] nvr (mediamtx #2) pulling it, WHEP working in Chrome 158
-- [ ] one H.265 camera + browser codec experiments
-- [ ] docs/CODEC_COMPATIBILITY.md first draft
-- [ ] WebRTC-in-Docker settings proven (ICE hosts, TCP fallback)
-- [ ] commit
+- [x] camera-farm (mediamtx #1) up with auth (publish=cam, read=nvr/viewer, localhost api)
+- [x] one ffmpeg H.264 camera publishing RTSP, burned-in name+clock+REC (scripts/slice_publish.sh)
+- [x] nvr (mediamtx #2) pulling it, WHEP 201 in curl AND frames rendered in headed Chrome 158
+- [x] one H.265 camera: ffprobe hevc on farm+NVR; WHEP 201; 163 frames rendered in Chrome 158
+- [x] docs/CODEC_COMPATIBILITY.md: Chrome 158 has video/H265 in receiver caps, MSE hvc1=true; both codecs play via WHEP passthrough
+- [x] WebRTC-in-Docker settings proven: additionalHosts [127.0.0.1], UDP+TCP 8189, ICE servers off; LL-HLS playlist OK (~1.77 Mbps avc1); fMP4 recordings appearing (70 segments)
+- [x] verified 2026-12-13: ffprobe 8554/8555 cam01=h264 cam02=hevc; proto_slice.png viewed; commit
 
 ## Phase 3: Camera simulator at full scale
 - [ ] config/cameras.yaml (16 cameras, 8 H.264 / 8 H.265)

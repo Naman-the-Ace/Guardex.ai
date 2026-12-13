@@ -1,0 +1,70 @@
+# nvr: MediaMTX instance #2, the product under test.
+# Pulls cameras by RTSP URL + credentials exactly like a real NVR would.
+# Phase 2 slice: cam01 (H.264) and cam02 (H.265). Regenerated from
+# config/cameras.yaml by scripts/gen_nvr_config.py in Phase 4.
+logLevel: info
+
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+rtmp: no
+srt: no
+
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+hlsPartDuration: 200ms
+hlsSegmentDuration: 1s
+hlsSegmentCount: 7
+hlsAllowOrigins: ["*"]
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcICEServers2: []
+webrtcIPsFromInterfaces: yes
+webrtcAdditionalHosts: ${WEBRTC_ADDITIONAL_HOSTS}
+webrtcAllowOrigins: ["*"]
+
+api: yes
+apiAddress: :9997
+metrics: yes
+metricsAddress: :9998
+playback: yes
+playbackAddress: :9996
+playbackAllowOrigins: ["*"]
+
+authMethod: internal
+authInternalUsers:
+  - user: ${NVR_USER}
+    pass: ${NVR_PASS}
+    permissions:
+      - action: publish
+  - user: ${VIEW_USER}
+    pass: ${VIEW_PASS}
+    permissions:
+      - action: read
+      - action: playback
+  # localhost admin for the control API / healthchecks (never exposed off-host)
+  - user: any
+    ips: ["127.0.0.1", "::1"]
+    permissions:
+      - action: api
+      - action: metrics
+
+pathDefaults:
+  sourceOnDemand: no
+  rtspTransport: tcp
+  record: yes
+  recordFormat: fmp4
+  recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordPartDuration: 1s
+  recordSegmentDuration: 1m
+  recordDeleteAfter: ${RECORD_DELETE_AFTER}
+
+paths:
+  cam01:
+    source: rtsp://${NVR_USER}:${NVR_PASS}@camera-farm:8554/cam01
+  cam02:
+    source: rtsp://${NVR_USER}:${NVR_PASS}@camera-farm:8554/cam02
