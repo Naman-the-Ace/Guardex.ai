@@ -1,0 +1,34 @@
+# secrets
+.env
+
+# video assets (never commit footage)
+assets/videos/*
+assets/normalized/*
+!assets/CREDITS.md
+!assets/sources.txt
+
+# recordings, logs, results (except final summaries)
+recordings/*
+results/runs/*
+*.log
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# node / playwright
+node_modules/
+tests/e2e/.venv/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+
+# os
+.DS_Store
+Thumbs.db
+
+# hackathon harness (not part of the project)
+hwa-start.cmd
+.hwa/
