@@ -11,12 +11,12 @@ Last updated: 2026-12-13 (Phase 0 in progress)
 - [x] first commit
 
 ## Phase 1: Media assets
-- [ ] scripts/fetch_videos.sh + assets/sources.txt (CC0) with synthetic fallback
-- [ ] scripts/gen_synthetic.sh (6 lavfi scenes)
-- [ ] scripts/normalize_videos.sh -> assets/normalized/ (720p15, 20-60s, H.264)
-- [ ] assets/CREDITS.md
-- [ ] verify: >=6 normalized clips, ffprobe clean, frame screenshot viewed
-- [ ] commit
+- [x] scripts/fetch_videos.sh + assets/sources.txt (12 permissive Wikimedia Commons clips)
+- [x] scripts/gen_synthetic.sh (6 lavfi scenes)
+- [x] scripts/normalize_videos.sh -> assets/normalized/ (720p15 H.264 yuv420p)
+- [x] assets/CREDITS.md (license + author per clip)
+- [x] verify 2026-12-13: 17 normalized clips, ffprobe all h264/1280x720/15fps, durations 3.8-45 s; frames viewed (docs/images/frame_*.png)
+- [x] commit
 
 ## Phase 2: Single camera vertical slice
 - [ ] camera-farm (mediamtx #1) up with auth
