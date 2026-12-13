@@ -28,20 +28,21 @@ Last updated: 2026-12-13 (Phase 0 in progress)
 - [x] verified 2026-12-13: ffprobe 8554/8555 cam01=h264 cam02=hevc; proto_slice.png viewed; commit
 
 ## Phase 3: Camera simulator at full scale
-- [ ] config/cameras.yaml (16 cameras, 8 H.264 / 8 H.265)
-- [ ] camera-sim: ffmpeg_cmd.py builder + unit tests
-- [ ] supervisor with backoff, staggered start, SIGTERM handling
-- [ ] control API on :8100 (start/stop/restart/flap/probe/chaos)
-- [ ] encoder auto-detection, SIM_MODE=live default, copy fallback
-- [ ] verify: ffprobe all 16 farm URLs (codec 8/8, GOP 2s, no B-frames), contact sheet
-- [ ] commit
+- [x] config/cameras.yaml (16 cameras, 8 H.264 / 8 H.265 per the prompt table)
+- [x] camera-sim: ffmpeg_cmd.py builder + unit tests (12 pass)
+- [ ] supervisor with backoff, staggered start, SIGTERM handling  -> DONE but threads=1 fix added post-verify; re-verify ffprobe 16 URLs
+- [x] control API on :8100 (start/stop/restart/flap/probe/chaos)
+- [x] encoder auto-detection, SIM_MODE=live default (copy fallback not yet implemented - decision: skip copy mode, live always; document)
+- [x] verify: ffprobe all 16 farm URLs (codec 8/8, GOP 2s exactly, 0 B-frames), contact sheet viewed
+- [x] commit pending (with Phase 4)
+- note: fixed RTSP publish stall under 16 concurrent encodes via -threads 1 + mediamtx readTimeout/writeTimeout 30s (docs/NOTES.md)
 
 ## Phase 4: NVR configuration and compose
-- [ ] scripts/gen_nvr_config.py + committed config/mediamtx-nvr.yml
-- [ ] recording fMP4 + retention, LL-HLS, WHEP, API, playback, metrics enabled
-- [ ] docker-compose.yml with healthchecks and ordered startup
-- [ ] verify: 16 paths ready on NVR, segments appearing, ffprobe via NVR RTSP
-- [ ] commit
+- [x] scripts/gen_nvr_config.py + committed config/mediamtx-nvr.yml (16 paths)
+- [x] recording fMP4 (1m segments, retention from .env), LL-HLS, WHEP, API, playback, metrics enabled
+- [x] docker-compose.yml with healthchecks and ordered startup (farm -> sim -> nvr)
+- [x] verify: 16/16 paths ready on NVR with tracks, segments appearing, ffprobe via NVR RTSP
+- [x] commit pending (with Phase 3)
 
 ## Phase 5: nvr-api
 - [ ] GET /api/cameras, /api/system, /api/events, /api/recordings, /api/chaos/*, /api/health

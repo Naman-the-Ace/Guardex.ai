@@ -34,3 +34,9 @@ hwa-start.cmd
 .hwa/
 .slice_vf.*
 docs/images/clock_*.png
+
+docs/images/frames16/
+
+docs/images/slice_*.png
+
+docs/images/test*.png

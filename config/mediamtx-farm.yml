@@ -6,6 +6,10 @@ logLevel: info
 rtsp: yes
 rtspAddress: :8554
 rtspTransports: [tcp]
+# raised above the 10s defaults: ffmpeg -re publishing 16 concurrent loops can
+# pause briefly at clip-join points; avoid mediamtx killing the RTSP session.
+readTimeout: 30s
+writeTimeout: 30s
 rtmp: no
 hls: no
 webrtc: no
@@ -30,6 +34,7 @@ authInternalUsers:
     pass: ${VIEW_PASS}
     permissions:
       - action: read
+      - action: api
   # localhost admin for the control API / healthchecks (never exposed off-host)
   - user: any
     ips: ["127.0.0.1", "::1"]

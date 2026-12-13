@@ -26,6 +26,31 @@ services:
       timeout: 3s
       retries: 12
 
+  camera-sim:
+    build: ./camera-sim
+    container_name: mini-nvr-sim
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      FARM_HOST: camera-farm
+      CAMERAS_YAML: /app/config/cameras.yaml
+      CLIP_DIR: /assets/normalized
+    networks: [nvr_net]
+    depends_on:
+      camera-farm:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SIM_API_PORT:-8100}:8100"
+    volumes:
+      - ./config/cameras.yaml:/app/config/cameras.yaml:ro
+      - ./assets/normalized:/assets/normalized:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8100/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 20s
+
   nvr:
     build: ./images/mediamtx
     image: mini-nvr/mediamtx:1.22.1
@@ -35,6 +60,8 @@ services:
     networks: [nvr_net]
     depends_on:
       camera-farm:
+        condition: service_healthy
+      camera-sim:
         condition: service_healthy
     ports:
       - "${NVR_RTSP_PORT:-8555}:8554"

@@ -1,0 +1,155 @@
+# Single source of truth for the 16 simulated cameras.
+# Used by camera-sim, scripts/gen_nvr_config.py, nvr-api and the dashboard.
+# codec alternates so every grid row has both H.264 and H.265.
+profiles:
+  720p15:  {width: 1280, height: 720, fps: 15, h264_kbps: 1800, h265_kbps: 900,  gop_seconds: 2}
+  1080p25: {width: 1920, height: 1080, fps: 25, h264_kbps: 4000, h265_kbps: 2000, gop_seconds: 2}
+  540p12:  {width: 960,  height: 540, fps: 12, h264_kbps: 900,  h265_kbps: 450,  gop_seconds: 2}
+
+cameras:
+  - id: cam01
+    name: "MAIN GATE ENTRANCE"
+    zone: "perimeter"
+    codec: h264
+    source: "File_Franconia-Springfield_Metro_Parking_Traffic_-throughglass"
+    crop: {x: 0, y: 60, w: 1280, h: 620}
+    start_offset_s: 12
+    look: daylight_wide
+    pan: false
+  - id: cam02
+    name: "SECURITY CABIN"
+    zone: "building"
+    codec: h265
+    source: "File_Brateyevo_depot_of_Moscow_Metro"
+    crop: {x: 200, y: 100, w: 1080, h: 608}
+    start_offset_s: 30
+    look: warm_indoor
+    pan: false
+  - id: cam03
+    name: "PARKING LOT NORTH"
+    zone: "perimeter"
+    codec: h264
+    source: "File_BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 40
+    look: daylight_contrast
+    pan: false
+  - id: cam04
+    name: "PARKING LOT SOUTH"
+    zone: "perimeter"
+    codec: h265
+    source: "File_BLK-HDPTZ12_Security_Camera_Parking_Lot_Surveillance_Video"
+    crop: {x: 320, y: 80, w: 960, h: 540}
+    start_offset_s: 150
+    look: daylight_blur
+    pan: false
+  - id: cam05
+    name: "LOADING DOCK A"
+    zone: "warehouse"
+    codec: h264
+    source: "File_Amazon_warehouse_BHX4_loading_docks_1"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 3
+    look: sodium_indoor
+    pan: false
+  - id: cam06
+    name: "LOADING DOCK B"
+    zone: "warehouse"
+    codec: h265
+    source: "File_Amazon_warehouse_BHX4_loading_docks_2"
+    crop: {x: 160, y: 40, w: 1120, h: 630}
+    start_offset_s: 5
+    look: indoor_plain
+    pan: false
+  - id: cam07
+    name: "ASSEMBLY LINE 1"
+    zone: "factory"
+    codec: h264
+    source: "File_Elite_Factory_in_Nazareth_Illit_video_4"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 8
+    look: bright_factory
+    pan: false
+  - id: cam08
+    name: "ASSEMBLY LINE 2"
+    zone: "factory"
+    codec: h265
+    source: "File_Elite_Factory_in_Nazareth_Illit_video_5"
+    crop: {x: 240, y: 60, w: 1040, h: 585}
+    start_offset_s: 20
+    look: bright_factory
+    pan: true
+  - id: cam09
+    name: "CNC MACHINING BAY"
+    zone: "factory"
+    codec: h264
+    source: "File_Kregel_Windmill_Factory_Museum_Turret_Lathe"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 0
+    look: desat
+    pan: false
+  - id: cam10
+    name: "PACKAGING HALL"
+    zone: "warehouse"
+    codec: h265
+    source: "File_Kregel_Windmill_Factory_Museum_Turret_Lathe_2"
+    crop: {x: 100, y: 60, w: 1180, h: 664}
+    start_offset_s: 0
+    look: cool
+    pan: false
+  - id: cam11
+    name: "RAW MATERIAL STORE"
+    zone: "warehouse"
+    codec: h264
+    source: "File_Yokohama_Red_Brick_Warehouse_various_scenes_-_2023_may_20"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 6
+    look: dim_noisy
+    pan: false
+  - id: cam12
+    name: "FINISHED GOODS WAREHOUSE"
+    zone: "warehouse"
+    codec: h265
+    source: "File_Yokohama_Red_Brick_Warehouse_various_scenes_-_2023_may_20"
+    crop: {x: 640, y: 200, w: 1280, h: 720}
+    start_offset_s: 20
+    look: dim_vignette
+    pan: true
+  - id: cam13
+    name: "BOILER ROOM"
+    zone: "plant"
+    codec: h264
+    source: "synth_machinery"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 2
+    look: ir_night
+    night_ir: true
+    pan: false
+  - id: cam14
+    name: "SERVER ROOM CORRIDOR"
+    zone: "building"
+    codec: h265
+    source: "synth_grid"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 4
+    look: cool_static
+    pan: false
+  - id: cam15
+    name: "CANTEEN"
+    zone: "building"
+    codec: h264
+    source: "synth_corridor"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 3
+    look: warm_wide
+    pan: true
+  - id: cam16
+    name: "PERIMETER FENCE EAST"
+    zone: "perimeter"
+    codec: h265
+    source: "synth_night"
+    crop: {x: 0, y: 0, w: 1280, h: 720}
+    start_offset_s: 5
+    look: ir_night_heavy
+    night_ir: true
+    pan: false

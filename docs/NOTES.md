@@ -28,3 +28,11 @@ Do not polish this file. Dated, concrete entries only.
 - LL-HLS: first request 302 cookieCheck, needs cookie jar (-c/-b); then playlist with avc1.4d401f 1280x720@15 ~1.77 Mbps.
 - Browser test (Playwright python venv on Windows, channel="chrome", headed): Chrome 158 receiver caps include video/H265 x2; MSE hvc1.1.6.L93.B0 = true; cam01 WHEP rendered 194 frames/15 s, cam02 (H.265) WHEP rendered 163 frames/15 s. So on this machine BOTH codecs play via WHEP passthrough, no transcode needed. Screenshot docs/images/proto_slice.png shows both tiles live with burned-in name/clock/REC. Headless Chromium may lack HW HEVC decode, e2e uses headed Chrome and reports H.265 explicitly if it cannot render.
 - Recordings: fMP4 segments appearing under /recordings/camNN/ on the nvr volume (70 files after a few minutes).
+
+## 2026-12-13 Phase 3/4 (full scale)
+- 16 ffmpeg camera processes publishing to camera-farm via RTSP/TCP, all 16/16 ready on nvr pulling from farm. Codecs alternate h264/hevc, 1280x720@15, exactly 2s GOP, 0 B-frames (ffprobe verified), contact sheet docs/images/contact16.png shows 16 live tiles.
+- CRASH BUG found and fixed: with default libx264/libx265 thread counts (auto ~16 threads each), 16 concurrent encodes caused RTSP mux stalls -> mediamtx "i/o timeout" closed publisher connections -> ffmpeg rc=8 -> perpetual restart storm. Fix: `-threads 1` per encoder (still >>1x real-time at 720p15) + mediamtx readTimeout/writeTimeout 30s (was 10s) in both mediamtx configs. After fix: all 16 stable with uptime ~110s+, restarts <=2 (from restart cycle only).
+- Contact sheet extraction note: Windows ffmpeg.exe via WSL cannot write /tmp paths nor read filter script files well; use relative CWD paths. `-skip_frame nokey` needed for HEVC mid-GOP frame grabs.
+- docker compose up -d does NOT recreate containers when only a bind-mounted config file changes; use --force-recreate after editing mediamtx.yml.
+- NVR API v3 paths/list requires auth; viewer user needs api action for curl checks.
+- Phase 4: gen_nvr_config.py regenerates mediamtx-nvr.yml from cameras.yaml (16 paths, source rtsp://nvr:pass@camera-farm:8554/camNN, sourceOnDemand no, fMP4 recording). compose dependency chain farm -> sim -> nvr via service_healthy.
