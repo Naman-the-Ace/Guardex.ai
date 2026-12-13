@@ -80,3 +80,27 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
+
+  nvr-api:
+    build: ./nvr-api
+    container_name: mini-nvr-api
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      CAMERAS_YAML: /app/config/cameras.yaml
+    networks: [nvr_net]
+    depends_on:
+      nvr:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config/cameras.yaml:/app/config/cameras.yaml:ro
+      - ./dashboard:/app/dashboard:ro
+      - recordings:/recordings:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
