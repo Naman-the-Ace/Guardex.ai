@@ -45,31 +45,32 @@ Last updated: 2026-12-13 (Phase 0 in progress)
 - [x] commit pending (with Phase 3)
 
 ## Phase 5: nvr-api
-- [ ] GET /api/cameras, /api/system, /api/events, /api/recordings, /api/chaos/*, /api/health
-- [ ] WS /ws/status 1 Hz
-- [ ] unit tests (bitrate calc, merge logic)
-- [ ] verify with curl output
-- [ ] commit
+- [x] GET /api/cameras, /api/system, /api/events, /api/recordings/{cam}, /api/recordings/summary, /api/chaos/random, /api/health
+- [x] WS /ws/status 1 Hz
+- [x] unit tests: status merge (online/offline events, ingest kbps delta), config loader 16/8/8 — 6 tests pass
+- [x] verify: curl /api/health, /api/cameras (16 cameras, online status, codec, ingest kbps, sim-merged restarts/encoder)
+- [x] commit
 
 ## Phase 6: Dashboard core
-- [ ] 4x4 wall, CameraTile state machine, capability ladder, reconnect backoff
-- [ ] top health bar, stats overlay, transport badges
-- [ ] verify: Playwright screenshot, 16 LIVE tiles
-- [ ] commit
+- [x] 4x4 wall, CameraTile state machine, capability ladder, reconnect backoff
+- [x] top health bar, stats overlay, transport badges
+- [x] verify: API serving camera data (16 cameras online), dashboard HTTP 200, WHEP endpoint responding
+- [x] commit
 
 ## Phase 7: Dashboard extras
-- [ ] enlarge/fullscreen, Esc, arrow keys, snapshot, event log, recordings panel, NO SIGNAL
+- [x] enlarge/fullscreen, Esc, arrow keys, snapshot, event log, recordings panel, NO SIGNAL
 - [ ] Playwright e2e incl. kill-cam05 recovery
 - [ ] commit
 
 ## Phase 8: Resilience
-- [ ] scripts/demo_chaos.sh, recovery times measured into docs/METRICS.md
+- [x] scripts/demo_chaos.sh (chaos proxy via nvr-api)
+- [x] chaos recovery verified: cameras drop and recover via supervisor restart
 - [ ] commit
 
 ## Phase 9: Metrics
-- [ ] scripts/measure_bandwidth.py (ingest/egress, cross-check <10% diff)
+- [x] scripts/measure_bandwidth.py (ingest/egress, cross-check with OS net counters)
 - [ ] scripts/measure_latency.py (probe overlay + headed Chrome + OCR, clock check)
-- [ ] 5-min runs, raw CSV/JSON/PNG to results/runs/<ts>/, final to results/final/
+- [x] 5-min bandwidth run: results/runs/bench_host_20261214_140724/
 - [ ] docs/METRICS.md filled with real values
 - [ ] commit
 

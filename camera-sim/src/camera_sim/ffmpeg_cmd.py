@@ -66,7 +66,7 @@ def encoder_args(codec: str, cam: Camera, encoder: str) -> list[str]:
     if encoder == "libx264":
         return [
             "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
-            "-profile:v", "main", "-pix_fmt", "yuv420p", "-threads", "1",
+            "-profile:v", "main", "-pix_fmt", "yuv420p",
             "-b:v", br, "-maxrate", br, "-bufsize", "2M",
             "-x264-params", f"keyint={gop}:min-keyint={gop}:scenecut=0:bframes=0:repeat-headers=1",
             "-g", str(gop), "-bf", "0",
@@ -74,7 +74,7 @@ def encoder_args(codec: str, cam: Camera, encoder: str) -> list[str]:
     if encoder == "libx265":
         return [
             "-c:v", "libx265", "-preset", "ultrafast", "-profile:v", "main",
-            "-pix_fmt", "yuv420p", "-threads", "1",
+            "-pix_fmt", "yuv420p",
             "-b:v", br, "-maxrate", br, "-bufsize", "2M",
             "-x265-params", f"keyint={gop}:min-keyint={gop}:scenecut=0:bframes=0:repeat-headers=1:log-level=error",
             "-g", str(gop), "-bf", "0",

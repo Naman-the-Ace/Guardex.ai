@@ -2,6 +2,7 @@
 backoff, deliberate stop/start for chaos control, stderr stats parsing."""
 from __future__ import annotations
 
+import collections
 import logging
 import random
 import re
@@ -27,6 +28,7 @@ class CamProc:
         self.proc: subprocess.Popen | None = None
         self.restarts = 0
         self.started_at: float | None = None
+        self.last_stderr: list[str] = []
         self.deliberate_stop = False
         self.probe = False
         self.probe_epoch_ms: int | None = None
@@ -92,21 +94,32 @@ class Supervisor:
 
     def _read_stats(self, cp: CamProc) -> None:
         assert cp.proc and cp.proc.stderr
+        tail = collections.deque(maxlen=40)
         for line in cp.proc.stderr:
+            tail.append(line.rstrip())
             m = _STATS_RE.search(line)
             if m:
                 with cp.lock:
                     cp.stats = {"fps": float(m.group(1)), "bitrate_kbps": float(m.group(2)), "speed": float(m.group(3))}
+        cp.last_stderr = list(tail)
 
     def _monitor(self, cp: CamProc) -> None:
         assert cp.proc
         rc = cp.proc.wait()
         with cp.lock:
             crashed = not cp.deliberate_stop
+            cp.stderr_tail = getattr(cp, "last_stderr", [])
         if crashed and not self._stop_event.is_set():
             cp.restarts += 1
             backoff = min(2 ** min(cp.restarts, 4), 16)
-            log.warning("%s exited rc=%s, restarting in %ss (restart #%s)", cp.cam.id, rc, backoff, cp.restarts)
+            log.warning(
+                "%s exited rc=%s, restarting in %ss (restart #%s)\n  stderr: %s",
+                cp.cam.id,
+                rc,
+                backoff,
+                cp.restarts,
+                " | ".join(cp.stderr_tail[-5:]),
+            )
             time.sleep(backoff)
             if not self._stop_event.is_set():
                 self._spawn(cp)

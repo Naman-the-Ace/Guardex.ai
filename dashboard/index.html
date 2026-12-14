@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>MINI NVR - 4x4 Live Camera Wall</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/app.css">
+</head><body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">MINI NVR <span class="sub">Guardex Demo Factory - 16 Camera VMS Wall</span></div>
+    <div class="clock" id="clock"></div>
+    <div class="conn" id="conn"><span class="led" id="ws-led"></span><span id="ws-text">API disconnected</span></div>
+    <div class="health" id="health">
+      <span class="pill"><b id="online">0</b>/<b id="total">16</b> ONLINE</span>
+      <span class="pill" id="ingress">ingress 0.00 Mbps</span>
+      <span class="pill" id="egress">egress 0.00 Mbps</span>
+      <span class="pill" id="sys-chip">-</span>
+    </div>
+  </header>
+
+  <main class="wall" id="wall"></main>
+
+  <footer class="footbar">
+    <div id="foot-text">1:16 jump camera &bull; arrows navigate enlarged tile &bull; <b>i</b> stats &bull; <b>f</b> fullscreen &bull; <b>r</b> reload tile &bull; <b>s</b> snapshot &bull; <b>Esc</b> exit &bull; <b>p</b> recordings</div>
+    <div class="keyhint" id="keyhint"></div>
+  </footer>
+
+  <div id="event-log" class="panel">
+    <div class="panel-header">Event Log <span id="event-count" class="panel-count">0</span></div>
+    <div id="event-list" class="event-list"></div>
+    <div class="panel-footer"><button class="btn" id="event-close">Close</button></div>
+  </div>
+
+  <div id="recordings-panel" class="panel">
+    <div class="panel-header">Recordings <span id="rec-count" class="panel-count">0</span></div>
+    <div id="recordings-list" class="recordings-list"></div>
+    <div class="panel-footer"><button class="btn" id="rec-close">Close</button></div>
+  </div>
+</div>
+<script type="module" src="/js/app.js"></script></body></html>
