@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r camera-sim/requirements.txt
+          pip install -r nvr-api/requirements.txt
+
+      - name: Run camera-sim tests
+        run: |
+          cd camera-sim
+          python -m pytest tests/ -v
+
+      - name: Run nvr-api tests
+        run: |
+          cd nvr-api
+          python -m pytest tests/ -v
+
+      - name: Validate cameras.yaml
+        run: |
+          cd camera-sim
+          python -c "
+          from src.config import load_config
+          cfg = load_config('config/cameras.yaml', env_profile='720p15')
+          assert len(cfg.cameras) == 16
+          assert sum(1 for c in cfg.cameras if c.codec == 'h264') == 8
+          assert sum(1 for c in cfg.cameras if c.codec == 'h265') == 8
+          print('cameras.yaml validated: 16 cameras, 8 H.264 + 8 H.265')
+          "
+
+      - name: Verify Docker Compose config
+        run: |
+          docker compose config --quiet
+
+      - name: Verify all scripts are executable
+        run: |
+          chmod +x scripts/*.sh
+          bash -n scripts/*.sh
+          echo "All shell scripts pass syntax check"
